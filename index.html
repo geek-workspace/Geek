@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Geek Workspace | Sibhathulla MKD</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <style>
+        :root {
+            --bg-dark: #08080a;
+            --bg-card: rgba(255, 255, 255, 0.03);
+            --accent: #00ffcc;
+            --text-main: #f4f4f5;
+            --text-dim: #a1a1aa;
+            --glass-border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background Nebula Effect */
+        .stars-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 255, 204, 0.03) 0%, transparent 50%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background: rgba(8, 8, 10, 0.8);
+            backdrop-filter: blur(15px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .logo-container img {
+            height: 50px;
+            width: auto;
+           
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            margin-left: 30px;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--accent); }
+
+        /* Hero Section */
+        header {
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            margin-top: 60px;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            letter-spacing: -2px;
+            line-height: 1;
+            background: linear-gradient(to bottom, #fff 40%, var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-sub {
+            color: var(--text-dim);
+            max-width: 650px;
+            margin: 20px 0 40px;
+            font-size: 1.1rem;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.02);
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 50px 0;
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            flex-wrap: wrap;
+        }
+
+        .stat-card { text-align: center; }
+        .stat-num { font-size: 2.5rem; font-weight: 700; color: var(--accent); display: block; }
+        .stat-label { color: var(--text-dim); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; }
+
+        /* Sections General */
+        section { padding: 100px 8%; max-width: 1400px; margin: 0 auto; }
+        .section-head { font-size: 2rem; margin-bottom: 50px; border-left: 4px solid var(--accent); padding-left: 20px; }
+
+        /* About Grid */
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .badge-container { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+        .badge { background: var(--bg-card); border: 1px solid var(--glass-border); padding: 6px 16px; border-radius: 30px; font-size: 0.8rem; color: var(--accent); }
+
+        /* Project Dashboard */
+        .dashboard {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: rgba(255,255,255,0.05); padding: 20px; color: var(--accent); font-size: 0.9rem; }
+        td { padding: 20px; border-bottom: 1px solid var(--glass-border); font-size: 0.95rem; }
+        
+        .status { padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
+        .status-online { background: rgba(0, 255, 204, 0.1); color: var(--accent); }
+        .status-work { background: rgba(255, 184, 0, 0.1); color: #ffb800; }
+
+        /* Button */
+        .btn-main {
+            padding: 12px 35px;
+            background: var(--accent);
+            color: var(--bg-dark);
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: 700;
+            display: inline-block;
+            transition: 0.3s;
+        }
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 255, 204, 0.2); }
+
+        @media (max-width: 768px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .stats-bar { gap: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-overlay"></div>
+
+    <nav>
+        <div class="logo-container">
+            <img src="https://github.com/geek-workspace/logo-graphics/blob/main/geek-ws-smash%20(1).png?raw=true" alt="Geek Workspace">
+        </div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#projects">Dashboard</a>
+            <a href="https://instagram.com/" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </nav>
+
+    <header>
+        <h1 class="hero-title">GEEK<br>WORKSPACE</h1>
+        <p class="hero-sub">Providing elite PC optimization, high-performance tech content, and modern web solutions for the digital age.</p>
+        <a href="#projects" class="btn-main">View Projects</a>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-card">
+            <span class="stat-num">187+</span>
+            <span class="stat-label">Videos Created</span>
+        </div>
+       
+        <div class="stat-card">
+            <span class="stat-num">100+</span>
+            <span class="stat-label">Websites Built</span>
+        </div>
+         <div class="stat-card">
+            <span class="stat-num">90+</span>
+            <span class="stat-label">Happy Clients</span>
+        </div>
+    </div>
+
+    <section id="about">
+        <div class="about-grid">
+            <div>
+                <h2 style="margin-left: 25px; color: #00ffcc; font-weight: 300;">Founder</h2>
+                <h2 class="section-head">Sibhathulla MKD</h2>
+                <p>Digital Creator and Tech Specialist behind <strong>Geek Workspace</strong>. I specialize in bridging the gap between hardware performance and aesthetic design.</p>
+                <div class="badge-container">
+                    <span class="badge">Tech Content</span>
+                    <span class="badge">PC Optimization</span>
+                    <span class="badge">Frontend Dev</span>
+                    <span class="badge">UI/UX</span>
+                </div>
+                <br>
+                <a href="https://www.linkedin.com/in/sibhathulla-mkd-49b6993b8/" target="_blank" style="color: var(--accent); text-decoration: none; font-size: 0.9rem;">
+                    Connect on LinkedIn <i class="fas fa-external-link-alt"></i>
+                </a>
+            </div>
+            <div class="dashboard" style="padding: 30px;">
+                <h3 style="margin-bottom: 15px; font-size: 1.1rem;">Tech Stack</h3>
+                <p style="color: var(--text-dim); font-size: 0.9rem;">Tools I use to manage and create my digital ecosystem.</p>
+                <div style="margin-top: 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div style="font-size: 0.8rem;"><i class="fas fa-code" style="color: var(--accent);"></i> VS Code</div>
+                    <div style="font-size: 0.8rem;"><i class="fas fa-video" style="color: var(--accent);"></i> CapCut</div>
+                    <div style="font-size: 0.8rem;"><i class="fas fa-terminal" style="color: var(--accent);"></i> PowerShell</div>
+                    <div style="font-size: 0.8rem;"><i class="fab fa-github" style="color: var(--accent);"></i> GitHub</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <h2 class="section-head">Project Pipeline</h2>
+        <div class="dashboard">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Project Name</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Management</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>MineXplorer</td>
+                        <td>Gaming Hub</td>
+                        <td><span class="status status-online">Active</span></td>
+                        <td><a href="#" style="color: var(--text-dim);"><i class="fas fa-cog"></i></a></td>
+                    </tr>
+                    <tr>
+                        <td>Ithihad Friends</td>
+                        <td>Community Portal</td>
+                        <td><span class="status status-online">Active</span></td>
+                        <td><a href="#" style="color: var(--text-dim);"><i class="fas fa-cog"></i></a></td>
+                    </tr>
+                    <tr>
+                        <td>EliteHut</td>
+                        <td>Web Directory</td>
+                        <td><span class="status status-online">Active</span></td>
+                        <td><a href="#" style="color: var(--text-dim);"><i class="fas fa-cog"></i></a></td>
+                    </tr>
+                    <tr>
+                        <td>Geek Webstore</td>
+                        <td>E-Commerce</td>
+                        <td><span class="status status-work">In Progress</span></td>
+                        <td><a href="#" style="color: var(--text-dim);"><i class="fas fa-cog"></i></a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 50px; color: var(--text-dim); font-size: 0.8rem; border-top: 1px solid var(--glass-border);">
+        <p>&copy; 2026 Geek Workspace | Developed by Sibhathulla MKD</p>
+    </footer>
+
+    <script>
+        // Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        gsap.from(".hero-title", { opacity: 0, y: 50, duration: 1.2, ease: "power4.out" });
+        gsap.from(".hero-sub", { opacity: 0, y: 30, duration: 1, delay: 0.4 });
+        
+        gsap.from(".stat-card", {
+            scrollTrigger: ".stats-bar",
+            opacity: 0,
+            y: 20,
+            stagger: 0.2,
+            duration: 0.8
+        });
+
+        gsap.from(".dashboard", {
+            scrollTrigger: "#projects",
+            opacity: 0,
+            scale: 0.95,
+            duration: 1,
+            ease: "power2.out"
+        });
+    </script>
+</body>
+</html>
